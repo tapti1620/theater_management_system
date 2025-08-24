@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Theater Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(147, 51, 234, 0.8); }
+        }
+        
+        @keyframes text-shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes slide-up {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .text-shimmer {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe, #667eea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: text-shimmer 3s linear infinite;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide-up {
+            animation: slide-up 0.6s ease-out;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, #764ba2, #f093fb, #f5576c);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(147, 51, 234, 0.4);
+        }
+        
+        .tab-active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+        
+        /* Custom styling for role combobox */
+        .role-select {
+            background-color: #1e40af !important;
+            color: white !important;
+            border-color: #3b82f6 !important;
+            font-weight: 500 !important;
+        }
+        
+        .role-select option {
+            background-color: #1e40af !important;
+            color: white !important;
+            font-weight: 500 !important;
+        }
+        
+        .role-select option:hover {
+            background-color: #3b82f6 !important;
+        }
+        
+        .role-select:focus {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3) !important;
+            background-color: #1e40af !important;
+        }
+        
+        .role-select:hover {
+            background-color: #1d4ed8 !important;
+            border-color: #60a5fa !important;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Floating Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 text-white opacity-20 floating">
+            <i class="fas fa-theater-masks text-6xl"></i>
+        </div>
+        <div class="absolute top-20 right-20 text-white opacity-15 floating" style="animation-delay: 1s;">
+            <i class="fas fa-music text-4xl"></i>
+        </div>
+        <div class="absolute bottom-20 left-20 text-white opacity-20 floating" style="animation-delay: 2s;">
+            <i class="fas fa-star text-5xl"></i>
+        </div>
+        <div class="absolute bottom-10 right-10 text-white opacity-15 floating" style="animation-delay: 0.5s;">
+            <i class="fas fa-crown text-3xl"></i>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-effect shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 pulse-glow">
+                        <i class="fas fa-theater-masks text-xl text-purple-600"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">Admin Dashboard</h1>
+                        <p class="text-white/70 text-sm">Theater Management System</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-white/90"></span>
+                    <a href="../index.html" class="text-white/80 hover:text-white transition-colors">Home</a>
+                    <button onclick="logout()" class="text-red-300 hover:text-red-200 transition-colors">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Tab Navigation -->
+        <div class="glass-effect rounded-2xl shadow-2xl mb-8 slide-up">
+            <div class="border-b border-white/20">
+                <nav class="-mb-px flex space-x-8 px-6">
+                    <button onclick="showTab('overview')" id="tab-overview" class="tab-active tab-button py-4 px-1 text-sm font-medium rounded-t-lg transition-all duration-200">
+                        <i class="fas fa-chart-line mr-2"></i>Overview
+                    </button>
+                    <button onclick="showTab('users')" id="tab-users" class="tab-button border-b-2 border-transparent text-white/70 hover:text-white hover:border-white/30 py-4 px-1 text-sm font-medium rounded-t-lg transition-all duration-200">
+                        <i class="fas fa-users mr-2"></i>Users
+                    </button>
+                    <button onclick="showTab('bookings')" id="tab-bookings" class="tab-button border-b-2 border-transparent text-white/70 hover:text-white hover:border-white/30 py-4 px-1 text-sm font-medium rounded-t-lg transition-all duration-200">
+                        <i class="fas fa-ticket-alt mr-2"></i>Bookings
+                    </button>
+                    <button onclick="showTab('shows')" id="tab-shows" class="tab-button border-b-2 border-transparent text-white/70 hover:text-white hover:border-white/30 py-4 px-1 text-sm font-medium rounded-t-lg transition-all duration-200">
+                        <i class="fas fa-film mr-2"></i>Shows
+                    </button>
+                    <button onclick="showTab('payments')" id="tab-payments" class="tab-button border-b-2 border-transparent text-white/70 hover:text-white hover:border-white/30 py-4 px-1 text-sm font-medium rounded-t-lg transition-all duration-200">
+                        <i class="fas fa-credit-card mr-2"></i>Payments
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="space-y-8">
+            <!-- Overview Tab -->
+            <div id="overview-content" class="tab-content slide-up">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-8">
+                    <div class="stat-card rounded-2xl p-6 card-hover">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 mr-4">
+                                <i class="fas fa-users text-xl text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white/70">Total Users</p>
+                                <p class="text-2xl font-bold text-white" id="totalUsers">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card rounded-2xl p-6 card-hover">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 mr-4">
+                                <i class="fas fa-ticket-alt text-xl text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white/70">Total Bookings</p>
+                                <p class="text-2xl font-bold text-white" id="totalBookings">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card rounded-2xl p-6 card-hover">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 mr-4">
+                                <i class="fas fa-check-circle text-xl text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white/70">Active Bookings</p>
+                                <p class="text-2xl font-bold text-white" id="activeBookings">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card rounded-2xl p-6 card-hover">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 mr-4">
+                                <i class="fas fa-dollar-sign text-xl text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white/70">Total Revenue</p>
+                                <p class="text-2xl font-bold text-white" id="totalRevenue">৳0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card rounded-2xl p-6 card-hover">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 mr-4">
+                                <i class="fas fa-money-bill-wave text-xl text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white/70">Total Spent</p>
+                                <p class="text-2xl font-bold text-white" id="totalSpent">৳0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card rounded-2xl p-6 card-hover">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 mr-4">
+                                <i class="fas fa-clock text-xl text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white/70">Pending Bookings</p>
+                                <p class="text-2xl font-bold text-white" id="pendingBookings">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Stats -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="glass-effect rounded-2xl p-6 card-hover">
+                        <h3 class="text-lg font-semibold text-white mb-4">Recent Activity</h3>
+                        <div id="recentActivity" class="space-y-3">
+                            <!-- Recent activity will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="glass-effect rounded-2xl p-6 card-hover">
+                        <h3 class="text-lg font-semibold text-white mb-4">Quick Actions</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="showTab('users')" class="btn-gradient text-white p-4 rounded-xl hover:scale-105 transition-all duration-200">
+                                <i class="fas fa-user-plus text-2xl mb-2"></i>
+                                <p class="text-sm">Add User</p>
+                            </button>
+                            <button onclick="showTab('shows')" class="btn-gradient text-white p-4 rounded-xl hover:scale-105 transition-all duration-200">
+                                <i class="fas fa-plus text-2xl mb-2"></i>
+                                <p class="text-sm">Add Show</p>
+                            </button>
+                            <button onclick="showTab('bookings')" class="btn-gradient text-white p-4 rounded-xl hover:scale-105 transition-all duration-200">
+                                <i class="fas fa-list text-2xl mb-2"></i>
+                                <p class="text-sm">View Bookings</p>
+                            </button>
+                            <button onclick="showTab('payments')" class="btn-gradient text-white p-4 rounded-xl hover:scale-105 transition-all duration-200">
+                                <i class="fas fa-chart-bar text-2xl mb-2"></i>
+                                <p class="text-sm">View Payments</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="users-content" class="tab-content hidden slide-up">
+                <div class="glass-effect rounded-2xl shadow-2xl">
+                    <div class="px-6 py-4 border-b border-white/20">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-xl font-semibold text-white">User Management</h2>
+                            <button onclick="showAddUserModal()" class="btn-gradient text-white px-4 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                                <i class="fas fa-plus mr-2"></i>Add User
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div id="usersContainer">
+                            <!-- Users will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div id="bookings-content" class="tab-content hidden slide-up">
+                <div class="glass-effect rounded-2xl shadow-2xl">
+                    <div class="px-6 py-4 border-b border-white/20">
+                        <h2 class="text-xl font-semibold text-white">Booking Management</h2>
+                    </div>
+                    <div class="p-6">
+                        <div id="bookingsContainer">
+                            <!-- Bookings will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shows Tab -->
+            <div id="shows-content" class="tab-content hidden slide-up">
+                <div class="glass-effect rounded-2xl shadow-2xl">
+                    <div class="px-6 py-4 border-b border-white/20">
+                        <h2 class="text-xl font-semibold text-white">Show Management</h2>
+                    </div>
+                    <div class="p-6">
+                        <div id="showsContainer">
+                            <!-- Shows will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payments Tab -->
+            <div id="payments-content" class="tab-content hidden slide-up">
+                <div class="glass-effect rounded-2xl shadow-2xl">
+                    <div class="px-6 py-4 border-b border-white/20">
+                        <h2 class="text-xl font-semibold text-white">Payment Management</h2>
+                    </div>
+                    <div class="p-6">
+                        <div id="paymentsContainer">
+                            <!-- Payments will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+         <!-- Add User Modal -->
+     <div id="addUserModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+         <div class="glass-effect rounded-2xl p-6 max-w-md mx-4 w-full">
+             <h3 class="text-lg font-semibold text-white mb-4">Add New User</h3>
+             <form id="addUserForm" class="space-y-4">
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Username</label>
+                     <input type="text" name="username" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Full Name</label>
+                     <input type="text" name="full_name" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Email</label>
+                     <input type="email" name="email" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Phone (Optional)</label>
+                     <input type="tel" name="phone" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Password</label>
+                     <input type="password" name="password" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Role</label>
+                     <select name="role" required class="role-select w-full px-3 py-2 rounded-lg focus:outline-none">
+                         <option value="">Select Role</option>
+                         <option value="customer">Customer</option>
+                         <option value="receptionist">Receptionist</option>
+                         <option value="admin">Admin</option>
+                     </select>
+                 </div>
+                 <div class="flex justify-end space-x-3">
+                     <button type="button" onclick="closeAddUserModal()" class="px-4 py-2 text-white/80 hover:text-white">
+                         Cancel
+                     </button>
+                     <button type="submit" class="btn-gradient text-white px-4 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                         Add User
+                     </button>
+                 </div>
+             </form>
+         </div>
+     </div>
+
+     <!-- Edit User Modal -->
+     <div id="editUserModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+         <div class="glass-effect rounded-2xl p-6 max-w-md mx-4 w-full">
+             <h3 class="text-lg font-semibold text-white mb-4">Edit User</h3>
+             <form id="editUserForm" class="space-y-4">
+                 <input type="hidden" name="user_id" id="editUserId">
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Username</label>
+                     <input type="text" name="username" id="editUserUsername" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400" readonly>
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Full Name</label>
+                     <input type="text" name="full_name" id="editUserFullName" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Email</label>
+                     <input type="email" name="email" id="editUserEmail" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Phone (Optional)</label>
+                     <input type="tel" name="phone" id="editUserPhone" class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Role</label>
+                     <select name="role" id="editUserRole" required class="role-select w-full px-3 py-2 rounded-lg focus:outline-none">
+                         <option value="">Select Role</option>
+                         <option value="customer">Customer</option>
+                         <option value="receptionist">Receptionist</option>
+                         <option value="admin">Admin</option>
+                     </select>
+                 </div>
+                 <div class="flex justify-end space-x-3">
+                     <button type="button" onclick="closeEditUserModal()" class="px-4 py-2 text-white/80 hover:text-white">
+                         Cancel
+                     </button>
+                     <button type="submit" class="btn-gradient text-white px-4 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                         Update User
+                     </button>
+                 </div>
+             </form>
+         </div>
+     </div>
+
+     <!-- Edit Show Modal -->
+     <div id="editShowModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+         <div class="glass-effect rounded-2xl p-6 max-w-md mx-4 w-full">
+             <h3 class="text-lg font-semibold text-white mb-4">Edit Show</h3>
+             <form id="editShowForm" class="space-y-4">
+                 <input type="hidden" name="show_id" id="editShowId">
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Title</label>
+                     <input type="text" name="title" id="editShowTitle" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Description</label>
+                     <textarea name="description" id="editShowDescription" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400" rows="3"></textarea>
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Genre</label>
+                     <input type="text" name="genre" id="editShowGenre" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div class="grid grid-cols-2 gap-4">
+                     <div>
+                         <label class="block text-sm font-medium text-white/80 mb-2">Duration (minutes)</label>
+                         <input type="number" name="duration" id="editShowDuration" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                     </div>
+                     <div>
+                         <label class="block text-sm font-medium text-white/80 mb-2">Price (৳)</label>
+                         <input type="number" name="price" id="editShowPrice" step="0.01" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                     </div>
+                 </div>
+                 <div class="grid grid-cols-2 gap-4">
+                     <div>
+                         <label class="block text-sm font-medium text-white/80 mb-2">Show Date</label>
+                         <input type="date" name="show_date" id="editShowDate" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                     </div>
+                     <div>
+                         <label class="block text-sm font-medium text-white/80 mb-2">Show Time</label>
+                         <input type="time" name="show_time" id="editShowTime" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                     </div>
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Total Seats</label>
+                     <input type="number" name="seats_total" id="editShowSeats" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-purple-400">
+                 </div>
+                 <div>
+                     <label class="block text-sm font-medium text-white/80 mb-2">Status</label>
+                     <select name="status" id="editShowStatus" required class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-purple-400">
+                         <option value="active">Active</option>
+                         <option value="inactive">Inactive</option>
+                         <option value="cancelled">Cancelled</option>
+                     </select>
+                 </div>
+                 <div class="flex justify-end space-x-3">
+                     <button type="button" onclick="closeEditShowModal()" class="px-4 py-2 text-white/80 hover:text-white">
+                         Cancel
+                     </button>
+                     <button type="submit" class="btn-gradient text-white px-4 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                         Update Show
+                     </button>
+                 </div>
+             </form>
+         </div>
+     </div>
+
+    <script>
+        let currentUser = null;
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('../api/checkAuth.php');
+                const data = await response.json();
+                
+                if (data.success && (data.role === 'admin' || data.user.role === 'admin')) {
+                    currentUser = data.user;
+                    document.getElementById('userName').textContent = `Welcome, ${data.user.username}`;
+                    loadAdminStats();
+                    loadRecentActivity();
+                } else {
+                    console.log('Auth failed:', data);
+                    window.location.href = '../login.html';
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                window.location.href = '../login.html';
+            }
+        }
+
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('tab-active');
+                button.classList.add('border-b-2', 'border-transparent', 'text-white/70', 'hover:text-white', 'hover:border-white/30');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            
+            // Add active class to selected tab button
+            document.getElementById('tab-' + tabName).classList.add('tab-active');
+            document.getElementById('tab-' + tabName).classList.remove('border-b-2', 'border-transparent', 'text-white/70', 'hover:text-white', 'hover:border-white/30');
+            
+            // Load tab-specific data
+            switch(tabName) {
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'bookings':
+                    loadBookings();
+                    break;
+                case 'shows':
+                    loadShows();
+                    break;
+                case 'payments':
+                    loadPayments();
+                    break;
+            }
+        }
+
+        async function loadAdminStats() {
+            try {
+                const response = await fetch('../api/getAdminStats.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('totalUsers').textContent = data.total_users || 0;
+                    document.getElementById('totalBookings').textContent = data.total_bookings || 0;
+                    document.getElementById('activeBookings').textContent = data.active_bookings || 0;
+                    document.getElementById('totalRevenue').textContent = `৳${data.total_revenue || 0}`;
+                    document.getElementById('totalSpent').textContent = `৳${data.total_spent || 0}`;
+                    document.getElementById('pendingBookings').textContent = data.pending_bookings || 0;
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadRecentActivity() {
+            try {
+                const response = await fetch('../api/getAllBookings.php');
+                const data = await response.json();
+                
+                if (data.success && data.bookings) {
+                    const container = document.getElementById('recentActivity');
+                    const recentBookings = data.bookings.slice(0, 5); // Show last 5 bookings
+                    container.innerHTML = recentBookings.map(booking => `
+                        <div class="flex items-center space-x-3 p-3 bg-white/5 rounded-lg">
+                            <div class="w-2 h-2 ${booking.status === 'confirmed' ? 'bg-green-500' : booking.status === 'pending' ? 'bg-yellow-500' : 'bg-red-500'} rounded-full"></div>
+                            <div class="flex-1">
+                                <p class="text-sm text-white font-medium">${booking.show_title || 'Unknown Show'}</p>
+                                <p class="text-xs text-white/60">${booking.customer_name || 'Unknown Customer'} • ${new Date(booking.booking_date).toLocaleDateString()}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm text-white/80 font-medium">$${booking.total_amount}</span>
+                                <p class="text-xs text-white/50">${booking.status}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading recent activity:', error);
+            }
+        }
+
+        async function loadUsers() {
+            try {
+                const response = await fetch('../api/getAllUsers.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayUsers(data.users);
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        function displayUsers(users) {
+            const container = document.getElementById('usersContainer');
+            
+            if (users.length === 0) {
+                container.innerHTML = '<p class="text-white/70 text-center py-8">No users found.</p>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-white/20">
+                                <th class="py-3 px-4 text-white/80 font-medium">Username</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Email</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Role</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${users.map(user => `
+                                <tr class="border-b border-white/10 hover:bg-white/5">
+                                    <td class="py-3 px-4 text-white">${user.username}</td>
+                                    <td class="py-3 px-4 text-white/80">${user.email}</td>
+                                    <td class="py-3 px-4">
+                                        <span class="px-2 py-1 rounded-full text-xs font-medium ${
+                                            user.role === 'admin' ? 'bg-red-500/20 text-red-300 border border-red-500/30' :
+                                            user.role === 'receptionist' ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30' :
+                                            'bg-green-500/20 text-green-300 border border-green-500/30'
+                                        }">${user.role}</span>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <button onclick="editUser(${user.id})" class="text-blue-300 hover:text-blue-200 mr-2">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button onclick="deleteUser(${user.id})" class="text-red-300 hover:text-red-200">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        async function loadBookings() {
+            try {
+                const response = await fetch('../api/getAllBookings.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayBookings(data.bookings);
+                }
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+            }
+        }
+
+        function displayBookings(bookings) {
+            const container = document.getElementById('bookingsContainer');
+            
+            if (bookings.length === 0) {
+                container.innerHTML = '<p class="text-white/70 text-center py-8">No bookings found.</p>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-white/20">
+                                <th class="py-3 px-4 text-white/80 font-medium">Show</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Customer</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Seats</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Amount</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Status</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${bookings.map(booking => `
+                                <tr class="border-b border-white/10 hover:bg-white/5">
+                                    <td class="py-3 px-4 text-white">${booking.show_title}</td>
+                                    <td class="py-3 px-4 text-white/80">${booking.customer_name}</td>
+                                    <td class="py-3 px-4 text-white/80">${booking.num_seats}</td>
+                                    <td class="py-3 px-4 text-white/80">$${booking.total_amount}</td>
+                                    <td class="py-3 px-4">
+                                        <span class="px-2 py-1 rounded-full text-xs font-medium ${
+                                            booking.status === 'confirmed' ? 'bg-green-500/20 text-green-300 border border-green-500/30' :
+                                            booking.status === 'pending' ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30' :
+                                            'bg-red-500/20 text-red-300 border border-red-500/30'
+                                        }">${booking.status}</span>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        ${booking.status === 'pending' ? `
+                                            <button onclick="approveBooking(${booking.id})" class="text-green-300 hover:text-green-200 mr-2" title="Approve Booking">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        ` : ''}
+                                        <button onclick="cancelBooking(${booking.id})" class="text-red-300 hover:text-red-200" title="Cancel Booking">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        async function loadShows() {
+            try {
+                const response = await fetch('../api/getShows.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayShows(data.shows);
+                }
+            } catch (error) {
+                console.error('Error loading shows:', error);
+            }
+        }
+
+        function displayShows(shows) {
+            const container = document.getElementById('showsContainer');
+            
+            if (shows.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="text-white/70 mb-4">No shows found.</p>
+                        <button onclick="window.location.href='add-show.html'" class="btn-gradient text-white px-6 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                            <i class="fas fa-plus mr-2"></i>Add First Show
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="mb-4 flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-white">All Shows</h3>
+                    <button onclick="window.location.href='add-show.html'" class="btn-gradient text-white px-4 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                        <i class="fas fa-plus mr-2"></i>Add New Show
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-white/20">
+                                <th class="py-3 px-4 text-white/80 font-medium">Title</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Date</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Time</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Price</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Available Seats</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Status</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${shows.map(show => `
+                                <tr class="border-b border-white/10 hover:bg-white/5">
+                                    <td class="py-3 px-4 text-white">${show.title}</td>
+                                    <td class="py-3 px-4 text-white/80">${show.show_date}</td>
+                                    <td class="py-3 px-4 text-white/80">${show.show_time}</td>
+                                    <td class="py-3 px-4 text-white/80">$${show.price}</td>
+                                                                         <td class="py-3 px-4 text-white/80">${show.seats_available}</td>
+                                    <td class="py-3 px-4">
+                                        <span class="px-2 py-1 rounded-full text-xs font-medium ${
+                                            show.status === 'active' ? 'bg-green-500/20 text-green-300 border border-green-500/30' :
+                                            show.status === 'inactive' ? 'bg-gray-500/20 text-gray-300 border border-gray-500/30' :
+                                            'bg-red-500/20 text-red-300 border border-red-500/30'
+                                        }">${show.status}</span>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <div class="flex space-x-2">
+                                            <button onclick="editShow(${show.id})" class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded hover:bg-blue-500/30 transition-all duration-200 border border-blue-500/30">
+                                                <i class="fas fa-edit text-xs"></i>
+                                            </button>
+                                            <button onclick="deleteShow(${show.id}, '${show.title}')" class="px-3 py-1 bg-red-500/20 text-red-300 rounded hover:bg-red-500/30 transition-all duration-200 border border-red-500/30">
+                                                <i class="fas fa-trash text-xs"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        async function loadPayments() {
+            try {
+                const response = await fetch('../api/getAllPayments.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayPayments(data.payments);
+                }
+            } catch (error) {
+                console.error('Error loading payments:', error);
+            }
+        }
+
+        function displayPayments(payments) {
+            const container = document.getElementById('paymentsContainer');
+            
+            if (payments.length === 0) {
+                container.innerHTML = '<p class="text-white/70 text-center py-8">No payments found.</p>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-white/20">
+                                <th class="py-3 px-4 text-white/80 font-medium">Booking ID</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Customer</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Amount</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Method</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Status</th>
+                                <th class="py-3 px-4 text-white/80 font-medium">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${payments.map(payment => {
+                                const statusText = payment.status || 'pending';
+                                const statusClass = statusText === 'completed' ? 'bg-green-500/20 text-green-300 border border-green-500/30' :
+                                                  statusText === 'pending' ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30' :
+                                                  statusText === 'failed' ? 'bg-red-500/20 text-red-300 border border-red-500/30' :
+                                                  statusText === 'cancelled' ? 'bg-gray-500/20 text-gray-300 border border-gray-500/30' :
+                                                  'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30';
+                                
+                                return `
+                                    <tr class="border-b border-white/10 hover:bg-white/5">
+                                        <td class="py-3 px-4 text-white">#${payment.booking_id}</td>
+                                        <td class="py-3 px-4 text-white/80">${payment.customer_name || 'Unknown Customer'}</td>
+                                        <td class="py-3 px-4 text-white/80">$${payment.amount}</td>
+                                        <td class="py-3 px-4 text-white/80">${payment.payment_method || 'N/A'}</td>
+                                        <td class="py-3 px-4">
+                                            <span class="px-2 py-1 rounded-full text-xs font-medium ${statusClass}">${statusText}</span>
+                                        </td>
+                                        <td class="py-3 px-4 text-white/80">${payment.payment_date}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function showAddUserModal() {
+            document.getElementById('addUserModal').classList.remove('hidden');
+            document.getElementById('addUserModal').classList.add('flex');
+        }
+
+        function closeAddUserModal() {
+            document.getElementById('addUserModal').classList.add('hidden');
+            document.getElementById('addUserModal').classList.remove('flex');
+            document.getElementById('addUserForm').reset();
+        }
+
+        document.getElementById('addUserForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {
+                username: formData.get('username'),
+                full_name: formData.get('full_name'),
+                email: formData.get('email'),
+                phone: formData.get('phone') || '',
+                password: formData.get('password'),
+                role: formData.get('role')
+            };
+
+            try {
+                const response = await fetch('../api/addUser.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showNotification('User added successfully!', 'success');
+                    closeAddUserModal();
+                    loadUsers();
+                } else {
+                    showNotification(result.message || 'Failed to add user', 'error');
+                }
+            } catch (error) {
+                console.error('Error adding user:', error);
+                showNotification('An error occurred while adding the user', 'error');
+            }
+        });
+
+                 async function editUser(userId) {
+             try {
+                 const resp = await fetch(`../api/getAllUsers.php`);
+                 const data = await resp.json();
+                 if (!data.success) { showNotification('Failed to load users', 'error'); return; }
+                 const user = (data.users || []).find(u => u.id === userId);
+                 if (!user) { showNotification('User not found', 'error'); return; }
+                 
+                 // Populate the edit form
+                 document.getElementById('editUserId').value = user.id;
+                 document.getElementById('editUserUsername').value = user.username;
+                 document.getElementById('editUserFullName').value = user.full_name || '';
+                 document.getElementById('editUserEmail').value = user.email || '';
+                 document.getElementById('editUserPhone').value = user.phone || '';
+                 document.getElementById('editUserRole').value = user.role || 'customer';
+                 
+                 // Show the modal
+                 document.getElementById('editUserModal').classList.remove('hidden');
+                 document.getElementById('editUserModal').classList.add('flex');
+             } catch (e) {
+                 showNotification('Failed to load user details', 'error');
+             }
+         }
+
+         function closeEditUserModal() {
+             document.getElementById('editUserModal').classList.add('hidden');
+             document.getElementById('editUserModal').classList.remove('flex');
+             document.getElementById('editUserForm').reset();
+         }
+
+         async function editShow(showId) {
+             try {
+                 const response = await fetch(`../api/getShowById.php?id=${showId}`);
+                 const data = await response.json();
+                 
+                 if (data.success) {
+                     const show = data.show;
+                     
+                     // Populate the edit form
+                     document.getElementById('editShowId').value = show.id;
+                     document.getElementById('editShowTitle').value = show.title;
+                     document.getElementById('editShowDescription').value = show.description;
+                     document.getElementById('editShowGenre').value = show.genre;
+                     document.getElementById('editShowDuration').value = show.duration;
+                     document.getElementById('editShowPrice').value = show.price;
+                     document.getElementById('editShowDate').value = show.show_date;
+                     document.getElementById('editShowTime').value = show.show_time;
+                     document.getElementById('editShowSeats').value = show.seats_total;
+                     document.getElementById('editShowStatus').value = show.status;
+                     
+                     // Show the modal
+                     document.getElementById('editShowModal').classList.remove('hidden');
+                     document.getElementById('editShowModal').classList.add('flex');
+                 } else {
+                     showNotification('Failed to load show details', 'error');
+                 }
+             } catch (error) {
+                 console.error('Error loading show details:', error);
+                 showNotification('An error occurred while loading show details', 'error');
+             }
+         }
+
+         function closeEditShowModal() {
+             document.getElementById('editShowModal').classList.add('hidden');
+             document.getElementById('editShowModal').classList.remove('flex');
+             document.getElementById('editShowForm').reset();
+         }
+
+         async function deleteShow(showId, showTitle) {
+             if (confirm(`Are you sure you want to delete the show "${showTitle}"? This action cannot be undone.`)) {
+                 try {
+                     const response = await fetch('../api/deleteShow.php', {
+                         method: 'POST',
+                         headers: { 'Content-Type': 'application/json' },
+                         body: JSON.stringify({ show_id: showId })
+                     });
+
+                     const data = await response.json();
+
+                     if (data.success) {
+                         showNotification('Show deleted successfully!', 'success');
+                         loadShows();
+                     } else {
+                         showNotification(data.message || 'Failed to delete show', 'error');
+                     }
+                 } catch (error) {
+                     console.error('Error deleting show:', error);
+                     showNotification('An error occurred while deleting the show', 'error');
+                 }
+             }
+         }
+
+        async function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                try {
+                    const response = await fetch('../api/deleteUser.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ user_id: userId })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showNotification('User deleted successfully!', 'success');
+                        loadUsers();
+                    } else {
+                        showNotification(data.message || 'Failed to delete user', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error deleting user:', error);
+                    showNotification('An error occurred while deleting the user', 'error');
+                }
+            }
+        }
+
+        async function cancelBooking(bookingId) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                try {
+                    const response = await fetch('../api/adminCancelBooking.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ booking_id: bookingId })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showNotification('Booking cancelled successfully!', 'success');
+                        loadBookings();
+                        loadAdminStats();
+                    } else {
+                        showNotification(data.message || 'Failed to cancel booking', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error cancelling booking:', error);
+                    showNotification('An error occurred while cancelling the booking', 'error');
+                }
+            }
+        }
+
+        async function approveBooking(bookingId) {
+            if (confirm('Are you sure you want to approve this booking?')) {
+                try {
+                    const response = await fetch('../api/adminApproveBooking.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            booking_id: bookingId,
+                            payment_method: 'bank',
+                            reference_number: 'ADMIN-' + Date.now(),
+                            transaction_id: 'ADMIN-' + Date.now(),
+                            notes: 'Approved by admin'
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showNotification('Booking approved successfully!', 'success');
+                        loadBookings();
+                        loadAdminStats();
+                    } else {
+                        showNotification(data.message || 'Failed to approve booking', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error approving booking:', error);
+                    showNotification('An error occurred while approving the booking', 'error');
+                }
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg text-white font-medium z-50 transform transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        function logout() {
+            fetch('../api/logout.php')
+                .then(() => {
+                    window.location.href = '../login.html';
+                })
+                .catch(error => {
+                    console.error('Logout error:', error);
+                    window.location.href = '../login.html';
+                });
+        }
+
+                 // Close modal when clicking outside
+         document.getElementById('addUserModal').addEventListener('click', function(e) {
+             if (e.target === this) {
+                 closeAddUserModal();
+             }
+         });
+
+         document.getElementById('editUserModal').addEventListener('click', function(e) {
+             if (e.target === this) {
+                 closeEditUserModal();
+             }
+         });
+
+         document.getElementById('editShowModal').addEventListener('click', function(e) {
+             if (e.target === this) {
+                 closeEditShowModal();
+             }
+         });
+
+         // Edit User Form Handler
+         document.getElementById('editUserForm').addEventListener('submit', async function(e) {
+             e.preventDefault();
+             
+             const formData = new FormData(this);
+             const data = {
+                 user_id: formData.get('user_id'),
+                 full_name: formData.get('full_name'),
+                 email: formData.get('email'),
+                 phone: formData.get('phone') || '',
+                 role: formData.get('role')
+             };
+
+             try {
+                 const response = await fetch('../api/updateUser.php', {
+                     method: 'POST',
+                     headers: { 'Content-Type': 'application/json' },
+                     body: JSON.stringify(data)
+                 });
+
+                 const result = await response.json();
+
+                 if (result.success) {
+                     showNotification('User updated successfully!', 'success');
+                     closeEditUserModal();
+                     loadUsers();
+                 } else {
+                     showNotification(result.message || 'Failed to update user', 'error');
+                 }
+             } catch (error) {
+                 console.error('Error updating user:', error);
+                 showNotification('An error occurred while updating the user', 'error');
+             }
+         });
+
+         // Edit Show Form Handler
+         document.getElementById('editShowForm').addEventListener('submit', async function(e) {
+             e.preventDefault();
+             
+             const formData = new FormData(this);
+             const data = {
+                 show_id: formData.get('show_id'),
+                 title: formData.get('title'),
+                 description: formData.get('description'),
+                 genre: formData.get('genre'),
+                 duration: formData.get('duration'),
+                 price: formData.get('price'),
+                 show_date: formData.get('show_date'),
+                 show_time: formData.get('show_time'),
+                 seats_total: formData.get('seats_total'),
+                 status: formData.get('status')
+             };
+
+             try {
+                 const response = await fetch('../api/updateShow.php', {
+                     method: 'POST',
+                     headers: { 'Content-Type': 'application/json' },
+                     body: JSON.stringify(data)
+                 });
+
+                 const result = await response.json();
+
+                 if (result.success) {
+                     showNotification('Show updated successfully!', 'success');
+                     closeEditShowModal();
+                     loadShows();
+                 } else {
+                     showNotification(result.message || 'Failed to update show', 'error');
+                 }
+             } catch (error) {
+                 console.error('Error updating show:', error);
+                 showNotification('An error occurred while updating the show', 'error');
+             }
+         });
+    </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theater Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(147, 51, 234, 0.8); }
+        }
+        
+        @keyframes text-shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes slide-up {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .text-shimmer {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe, #667eea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: text-shimmer 3s linear infinite;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide-up {
+            animation: slide-up 0.6s ease-out;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, #764ba2, #f093fb, #f5576c);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(147, 51, 234, 0.4);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Floating Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 text-white opacity-20 floating">
+            <i class="fas fa-theater-masks text-6xl"></i>
+        </div>
+        <div class="absolute top-20 right-20 text-white opacity-15 floating" style="animation-delay: 1s;">
+            <i class="fas fa-music text-4xl"></i>
+        </div>
+        <div class="absolute bottom-20 left-20 text-white opacity-20 floating" style="animation-delay: 2s;">
+            <i class="fas fa-star text-5xl"></i>
+        </div>
+        <div class="absolute bottom-10 right-10 text-white opacity-15 floating" style="animation-delay: 0.5s;">
+            <i class="fas fa-crown text-3xl"></i>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-effect shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 pulse-glow">
+                        <i class="fas fa-theater-masks text-xl text-purple-600"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">Theater Management System</h1>
+                        <p class="text-white/70 text-sm">Your Entertainment Hub</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="text-white/80 hover:text-white transition-colors">Login</a>
+                    <a href="register.html" class="btn-gradient text-white px-6 py-2 rounded-full font-semibold hover:scale-105 transition-all duration-200 shadow-lg">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center slide-up">
+                <div class="w-24 h-24 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-8 pulse-glow">
+                    <span class="text-5xl">🎭</span>
+                </div>
+                <h1 class="text-6xl font-bold text-shimmer mb-6">
+                    Welcome to The Theater 
+                </h1>
+                <p class="text-xl text-white/80 mb-8 max-w-3xl mx-auto">
+                    Experience the magic of live entertainment with our state-of-the-art theater management system. 
+                    Book tickets, manage shows, and enjoy unforgettable performances.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="booking.html" class="btn-gradient text-white px-8 py-4 rounded-xl text-lg font-semibold hover:scale-105 transition-all duration-200 shadow-lg">
+                        <i class="fas fa-ticket-alt mr-2"></i>Book Tickets
+                    </a>
+                    <a href="login.html" class="glass-effect text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-white/20 transition-all duration-200 border border-white/20">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16 slide-up">
+            <h2 class="text-4xl font-bold text-white mb-4">Why Choose Theater Pro?</h2>
+            <p class="text-xl text-white/80">Discover the features that make us the premier choice for theater management</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-effect rounded-2xl p-8 card-hover text-center">
+                <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-ticket-alt text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-4">Easy Booking</h3>
+                <p class="text-white/70">Book your favorite shows with just a few clicks. Our intuitive interface makes ticket booking a breeze.</p>
+            </div>
+            
+            <div class="glass-effect rounded-2xl p-8 card-hover text-center">
+                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-shield-alt text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-4">Secure Payments</h3>
+                <p class="text-white/70">Multiple payment options including bKash, Nagad, and bank transfers with top-notch security.</p>
+            </div>
+            
+            <div class="glass-effect rounded-2xl p-8 card-hover text-center">
+                <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-clock text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-4">24/7 Access</h3>
+                <p class="text-white/70">Access your bookings anytime, anywhere. Manage your tickets and view show schedules 24/7.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shows Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16 slide-up">
+            <h2 class="text-4xl font-bold text-white mb-4">Upcoming Shows</h2>
+            <p class="text-xl text-white/80">Don't miss out on these amazing performances</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="showsContainer">
+            <!-- Shows will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="glass-effect mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-theater-masks text-sm text-purple-600"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Theater Pro</h3>
+                    </div>
+                    <p class="text-white/70">Your premier destination for theater management and ticket booking.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="booking.html" class="text-white/70 hover:text-white transition-colors">Book Tickets</a></li>
+                        <li><a href="login.html" class="text-white/70 hover:text-white transition-colors">Login</a></li>
+                        <li><a href="register.html" class="text-white/70 hover:text-white transition-colors">Register</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/70 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <i class="fab fa-twitter text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p class="text-white/60">&copy; 2024 Theater Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load shows on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadShows();
+        });
+
+        async function loadShows() {
+            try {
+                const response = await fetch('api/getShows.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayShows(data.shows);
+                }
+            } catch (error) {
+                console.error('Error loading shows:', error);
+            }
+        }
+
+        function displayShows(shows) {
+            const container = document.getElementById('showsContainer');
+            
+            if (shows.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <div class="text-6xl mb-4">🎭</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">No Shows Available</h3>
+                        <p class="text-white/70">Check back later for upcoming performances.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = shows.map(show => `
+                <div class="glass-effect rounded-2xl p-6 card-hover">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-film text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">${show.title}</h3>
+                        <p class="text-white/70 mb-4">${show.description || 'An amazing theatrical experience'}</p>
+                    </div>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Date:</span>
+                            <span class="text-white">${show.show_date}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Time:</span>
+                            <span class="text-white">${show.show_time}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Price:</span>
+                            <span class="text-white font-semibold">$${show.price}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Available Seats:</span>
+                            <span class="text-white">${show.available_seats}</span>
+                        </div>
+                    </div>
+                    
+                    <a href="booking.html?show_id=${show.id}" class="btn-gradient text-white w-full py-3 rounded-xl font-semibold hover:scale-105 transition-all duration-200 text-center block">
+                        <i class="fas fa-ticket-alt mr-2"></i>Book Now
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

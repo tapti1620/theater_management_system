@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking History - Theater Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(147, 51, 234, 0.8); }
+        }
+        
+        @keyframes text-shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes slide-up {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .text-shimmer {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe, #667eea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: text-shimmer 3s linear infinite;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide-up {
+            animation: slide-up 0.6s ease-out;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, #764ba2, #f093fb, #f5576c);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(147, 51, 234, 0.4);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Floating Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 text-white opacity-20 floating">
+            <i class="fas fa-theater-masks text-6xl"></i>
+        </div>
+        <div class="absolute top-20 right-20 text-white opacity-15 floating" style="animation-delay: 1s;">
+            <i class="fas fa-music text-4xl"></i>
+        </div>
+        <div class="absolute bottom-20 left-20 text-white opacity-20 floating" style="animation-delay: 2s;">
+            <i class="fas fa-star text-5xl"></i>
+        </div>
+        <div class="absolute bottom-10 right-10 text-white opacity-15 floating" style="animation-delay: 0.5s;">
+            <i class="fas fa-crown text-3xl"></i>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="relative z-10 glass-effect border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="text-2xl font-bold text-yellow-400">
+                        <i class="fas fa-theater-masks mr-2"></i>
+                        <span class="text-shimmer">TheaterPro</span>
+                    </div>
+                    <div class="ml-4">
+                        <h1 class="text-xl font-bold text-white">Booking History</h1>
+                        <p class="text-white/70 text-sm">Your Theater Journey</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <span id="userName" class="text-white/90 font-medium"></span>
+                    <a href="dashboard.html" class="text-white/80 hover:text-yellow-400 transition-colors font-medium">
+                        <i class="fas fa-home mr-2"></i>Dashboard
+                    </a>
+                    <a href="buy-tickets.html" class="text-white/80 hover:text-yellow-400 transition-colors font-medium">
+                        <i class="fas fa-ticket-alt mr-2"></i>Buy Tickets
+                    </a>
+                    <a href="payments.html" class="text-white/80 hover:text-yellow-400 transition-colors font-medium">
+                        <i class="fas fa-credit-card mr-2"></i>Payments
+                    </a>
+                    <a href="../index.html" class="text-white/80 hover:text-yellow-400 transition-colors font-medium">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <button onclick="logout()" class="text-red-300 hover:text-red-200 transition-colors font-medium">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12 slide-up">
+            <h2 class="text-5xl md:text-6xl font-black text-white mb-6">
+                <span class="text-shimmer">Your Booking</span>
+                <br>
+                <span class="text-yellow-400">History</span>
+            </h2>
+            <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+                Track all your theater experiences and bookings in one place. 
+                View your past performances and manage upcoming shows.
+            </p>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="glass-effect rounded-2xl p-6 mb-8 slide-up">
+            <div class="flex flex-wrap gap-4 items-center justify-center">
+                <button onclick="filterBookings('all')" id="filter-all" class="btn-gradient text-white px-6 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                    All Bookings
+                </button>
+                <button onclick="filterBookings('confirmed')" id="filter-confirmed" class="bg-white/10 text-white px-6 py-2 rounded-lg hover:bg-white/20 transition-all duration-200">
+                    Confirmed
+                </button>
+                <button onclick="filterBookings('pending')" id="filter-pending" class="bg-white/10 text-white px-6 py-2 rounded-lg hover:bg-white/20 transition-all duration-200">
+                    Pending
+                </button>
+                <button onclick="filterBookings('cancelled')" id="filter-cancelled" class="bg-white/10 text-white px-6 py-2 rounded-lg hover:bg-white/20 transition-all duration-200">
+                    Cancelled
+                </button>
+            </div>
+        </div>
+
+        <!-- Bookings Section -->
+        <div class="glass-effect rounded-2xl shadow-2xl slide-up">
+            <div class="px-6 py-4 border-b border-white/20">
+                <h3 class="text-xl font-semibold text-white">All Bookings</h3>
+            </div>
+            <div class="p-6">
+                <div id="bookingsContainer" class="space-y-6">
+                    <!-- Bookings will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancellation Policy Modal -->
+    <div id="cancellationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="glass-effect rounded-2xl p-6 max-w-md mx-4">
+            <h3 class="text-lg font-semibold text-white mb-4">Cancellation Policy</h3>
+            <div class="space-y-3 mb-6">
+                <div class="flex items-center">
+                    <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                    <span class="text-sm text-white/80">Before 48 hours: 100% refund</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-3"></div>
+                    <span class="text-sm text-white/80">Before 24 hours: 75% refund</span>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-3 h-3 bg-red-500 rounded-full mr-3"></div>
+                    <span class="text-sm text-white/80">Less than 24 hours: No refund</span>
+                </div>
+            </div>
+            <div class="bg-white/10 p-4 rounded-lg mb-6">
+                <h4 class="font-medium text-white mb-2">Important Notes:</h4>
+                <ul class="text-sm text-white/80 space-y-1">
+                    <li>• Refunds are processed within 3-5 business days</li>
+                    <li>• Refunds will be sent to your original payment method</li>
+                    <li>• Cancellation is irreversible once confirmed</li>
+                </ul>
+            </div>
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeCancellationPolicyModal()" class="px-4 py-2 text-white/80 hover:text-white">
+                    Close
+                </button>
+                <button onclick="confirmCancel()" class="btn-gradient text-white px-4 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                    Cancel Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let selectedBookingId = null;
+        let allBookings = [];
+        let currentFilter = 'all';
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('../api/checkAuth.php');
+                const data = await response.json();
+                
+                if (data.success && (data.role === 'customer' || data.user.role === 'customer')) {
+                    currentUser = data.user;
+                    document.getElementById('userName').textContent = `Welcome, ${data.user.username}`;
+                    loadUserBookings();
+                } else {
+                    console.log('Auth failed:', data);
+                    window.location.href = '../login.html';
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                window.location.href = '../login.html';
+            }
+        }
+
+        async function loadUserBookings() {
+            try {
+                const response = await fetch(`../api/getUserBookings.php?user_id=${currentUser.id}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    allBookings = data.bookings;
+                    displayBookings(allBookings);
+                } else {
+                    console.error('Error loading bookings:', data.message);
+                }
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+            }
+        }
+
+        function filterBookings(status) {
+            currentFilter = status;
+            
+            // Update filter button styles
+            document.querySelectorAll('[id^="filter-"]').forEach(btn => {
+                btn.className = 'bg-white/10 text-white px-6 py-2 rounded-lg hover:bg-white/20 transition-all duration-200';
+            });
+            
+            document.getElementById(`filter-${status}`).className = 'btn-gradient text-white px-6 py-2 rounded-lg hover:scale-105 transition-all duration-200';
+            
+            // Filter bookings
+            let filteredBookings = allBookings;
+            if (status !== 'all') {
+                filteredBookings = allBookings.filter(booking => booking.status === status);
+            }
+            
+            displayBookings(filteredBookings);
+        }
+
+        function displayBookings(bookings) {
+            const container = document.getElementById('bookingsContainer');
+            
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="text-6xl mb-4">🎭</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">No Bookings Found</h3>
+                        <p class="text-white/70 mb-4">${currentFilter === 'all' ? 'You haven\'t made any bookings yet.' : `No ${currentFilter} bookings found.`}</p>
+                        <a href="buy-tickets.html" class="btn-gradient text-white px-6 py-3 rounded-lg hover:scale-105 transition-all duration-200">
+                            Buy Tickets
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookings.map(booking => {
+                const showDate = new Date(booking.show_date);
+                const now = new Date();
+                const timeDiff = showDate.getTime() - now.getTime();
+                const hoursUntilShow = Math.floor(timeDiff / (1000 * 60 * 60));
+                
+                let refundInfo = '';
+                if (booking.status === 'confirmed') {
+                    if (hoursUntilShow > 48) {
+                        refundInfo = '<span class="text-green-400">100% refund available</span>';
+                    } else if (hoursUntilShow > 24) {
+                        refundInfo = '<span class="text-yellow-400">75% refund available</span>';
+                    } else {
+                        refundInfo = '<span class="text-red-400">No refund available</span>';
+                    }
+                }
+
+                return `
+                    <div class="glass-effect rounded-xl p-6 card-hover">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-xl font-bold text-white">${booking.show_title}</h3>
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium ${
+                                        booking.status === 'confirmed' ? 'bg-green-500/20 text-green-300 border border-green-500/30' :
+                                        booking.status === 'pending' ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30' :
+                                        'bg-red-500/20 text-red-300 border border-red-500/30'
+                                    }">${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}</span>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm mb-4">
+                                    <div>
+                                        <span class="text-white/70">Show Date:</span>
+                                        <p class="text-white font-medium">${booking.show_date}</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-white/70">Show Time:</span>
+                                        <p class="text-white font-medium">${booking.show_time}</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-white/70">Seats:</span>
+                                        <p class="text-white font-medium">${booking.num_seats}</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-white/70">Total Amount:</span>
+                                        <p class="text-white font-medium">$${booking.total_amount}</p>
+                                    </div>
+                                </div>
+                                
+                                ${booking.status === 'confirmed' ? `
+                                    <div class="mb-4 p-3 bg-white/5 rounded-lg">
+                                        <p class="text-sm text-white/80 mb-1">Time until show: <span class="text-white font-medium">${hoursUntilShow} hours</span></p>
+                                        <p class="text-sm">Refund Policy: ${refundInfo}</p>
+                                    </div>
+                                ` : ''}
+                                
+                                ${booking.status === 'cancelled' && booking.refund_amount ? `
+                                    <div class="mb-4 p-3 bg-blue-500/10 rounded-lg border border-blue-500/30">
+                                        <p class="text-sm text-blue-300">Refund Processed: $${booking.refund_amount} (${booking.refund_percentage}%)</p>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            ${booking.status === 'pending' ? 
+                                `<button onclick="payBooking(${booking.id}, ${booking.show_id})" class="btn-gradient text-white px-4 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                                    <i class="fas fa-credit-card mr-2"></i>Pay Now
+                                </button>` : ''
+                            }
+                            ${booking.status === 'confirmed' ? 
+                                `<button onclick="generateTicket(${booking.id})" class="bg-green-500/20 text-green-300 px-4 py-2 rounded-lg hover:bg-green-500/30 transition-all duration-200 border border-green-500/30">
+                                    <i class="fas fa-ticket-alt mr-2"></i>View Ticket
+                                </button>
+                                <button onclick="downloadTicket(${booking.id})" class="bg-blue-500/20 text-blue-300 px-4 py-2 rounded-lg hover:bg-blue-500/30 transition-all duration-200 border border-blue-500/30">
+                                    <i class="fas fa-download mr-2"></i>Download PDF
+                                </button>
+                                <button onclick="showCancellationInfo(${booking.id})" class="bg-white/10 text-white px-4 py-2 rounded-lg hover:bg-white/20 transition-all duration-200">
+                                    <i class="fas fa-info-circle mr-2"></i>Cancellation Policy
+                                </button>
+                                <button onclick="showCancellationInfo(${booking.id})" class="bg-red-500/20 text-red-300 px-4 py-2 rounded-lg hover:bg-red-500/30 transition-all duration-200 border border-red-500/30">
+                                    <i class="fas fa-times mr-2"></i>Cancel Booking
+                                </button>` : ''
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function payBooking(bookingId, showId) {
+            if (showId) {
+                window.location.href = `buy-tickets.html?show_id=${showId}&booking_id=${bookingId}`;
+            } else {
+                window.location.href = `../payment.html?booking_id=${bookingId}`;
+            }
+        }
+
+        function showCancellationInfo(bookingId) {
+            selectedBookingId = bookingId;
+            document.getElementById('cancellationModal').classList.remove('hidden');
+            document.getElementById('cancellationModal').classList.add('flex');
+        }
+
+        function closeCancellationPolicyModal() {
+            document.getElementById('cancellationModal').classList.add('hidden');
+            document.getElementById('cancellationModal').classList.remove('flex');
+            selectedBookingId = null;
+        }
+
+        async function confirmCancel() {
+            if (!selectedBookingId) return;
+
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                try {
+                    const response = await fetch('../api/customerCancelBooking.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            booking_id: selectedBookingId
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showNotification(`Booking cancelled successfully! Refund: $${data.refund_amount} (${data.refund_percentage}%)`, 'success');
+                        closeCancellationPolicyModal();
+                        loadUserBookings(); // Reload to update the list
+                    } else {
+                        showNotification(data.message || 'Failed to cancel booking', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error cancelling booking:', error);
+                    showNotification('An error occurred while cancelling the booking', 'error');
+                }
+            }
+        }
+
+        // Generate ticket for confirmed booking
+        async function generateTicket(bookingId) {
+            try {
+                const response = await fetch('../api/generateTicketPDF.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        booking_id: bookingId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Open ticket in new window
+                    const ticketUrl = '../' + data.file_url;
+                    window.open(ticketUrl, '_blank', 'width=800,height=600');
+                    
+                    // Show success message
+                    showNotification('Ticket generated successfully! Opening in new window...', 'success');
+                } else {
+                    showNotification(data.message || 'Failed to generate ticket', 'error');
+                }
+            } catch (error) {
+                console.error('Error generating ticket:', error);
+                showNotification('An error occurred while generating the ticket', 'error');
+            }
+        }
+
+        // Download ticket as PDF
+        async function downloadTicket(bookingId) {
+            try {
+                const response = await fetch('../api/generateTicketPDF.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        booking_id: bookingId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Download the ticket
+                    const downloadUrl = '../api/' + data.download_url;
+                    const link = document.createElement('a');
+                    link.href = downloadUrl;
+                    link.download = data.filename.replace('.html', '.pdf');
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    // Show success message
+                    showNotification('Ticket downloaded successfully!', 'success');
+                } else {
+                    showNotification(data.message || 'Failed to download ticket', 'error');
+                }
+            } catch (error) {
+                console.error('Error downloading ticket:', error);
+                showNotification('An error occurred while downloading the ticket', 'error');
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg text-white font-medium z-50 transform transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        function logout() {
+            // Clear user data from localStorage
+            localStorage.removeItem('user');
+            
+            // Redirect to home page
+            window.location.href = '../index.html';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('cancellationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCancellationPolicyModal();
+            }
+        });
+    </script>
+</body>
+</html>

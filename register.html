@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Theater Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(147, 51, 234, 0.8); }
+        }
+        
+        @keyframes text-shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes slide-up {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .text-shimmer {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe, #667eea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: text-shimmer 3s linear infinite;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .input-glow:focus {
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+            border-color: #9333ea;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, #764ba2, #f093fb, #f5576c);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(147, 51, 234, 0.4);
+        }
+        
+        .slide-up {
+            animation: slide-up 0.6s ease-out;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            animation: gradient 2s ease infinite;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Floating Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 text-white opacity-20 floating">
+            <i class="fas fa-theater-masks text-6xl"></i>
+        </div>
+        <div class="absolute top-20 right-20 text-white opacity-15 floating" style="animation-delay: 1s;">
+            <i class="fas fa-music text-4xl"></i>
+        </div>
+        <div class="absolute bottom-20 left-20 text-white opacity-20 floating" style="animation-delay: 2s;">
+            <i class="fas fa-star text-5xl"></i>
+        </div>
+        <div class="absolute bottom-10 right-10 text-white opacity-15 floating" style="animation-delay: 0.5s;">
+            <i class="fas fa-crown text-3xl"></i>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-effect shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 pulse-glow">
+                        <i class="fas fa-theater-masks text-xl text-purple-600"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">Theater Management System</h1>
+                        <p class="text-white/70 text-sm">Your Entertainment Hub</p>
+                    </div>
+                </div>
+                <a href="login.html" class="btn-gradient text-white px-6 py-2 rounded-full font-semibold hover:scale-105 transition-all duration-200 shadow-lg">
+                    Sign In
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl w-full space-y-8 slide-up">
+            <!-- Header -->
+            <div class="text-center">
+                <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                    <span class="text-4xl">🌟</span>
+                </div>
+                <h2 class="text-4xl font-bold text-shimmer mb-2">Join Theater Pro</h2>
+                <p class="text-xl text-white/80">Create your account and start booking amazing shows</p>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="glass-effect rounded-3xl p-8 shadow-2xl">
+                <!-- Progress Bar -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium text-white">Account Setup Progress</span>
+                        <span class="text-sm text-white" id="progressText">0%</span>
+                    </div>
+                    <div class="w-full bg-white/20 rounded-full h-2">
+                        <div class="progress-bar h-2 rounded-full" id="progressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <form id="registerForm" class="space-y-6">
+                    <!-- Full Name -->
+                    <div>
+                        <label for="fullName" class="block text-sm font-semibold text-white mb-2">
+                            <i class="fas fa-user mr-2 text-purple-300"></i>Full Name
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-white/50 text-lg">👤</span>
+                            </div>
+                            <input id="fullName" name="fullName" type="text" required 
+                                   class="w-full pl-12 pr-3 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                   placeholder="Enter your full name">
+                        </div>
+                    </div>
+
+                    <!-- Username -->
+                    <div>
+                        <label for="username" class="block text-sm font-semibold text-white mb-2">
+                            <i class="fas fa-user-circle mr-2 text-blue-300"></i>Username
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-white/50 text-lg">🎭</span>
+                            </div>
+                            <input id="username" name="username" type="text" required 
+                                   class="w-full pl-12 pr-3 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                   placeholder="Choose a unique username">
+                        </div>
+                        <p id="usernameStatus" class="mt-1 text-sm"></p>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-white mb-2">
+                            <i class="fas fa-envelope mr-2 text-green-300"></i>Email Address
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-white/50 text-lg">📧</span>
+                            </div>
+                            <input id="email" name="email" type="email" required 
+                                   class="w-full pl-12 pr-3 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                   placeholder="Enter your email address">
+                        </div>
+                        <p id="emailStatus" class="mt-1 text-sm"></p>
+                    </div>
+
+                    <!-- Phone -->
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-white mb-2">
+                            <i class="fas fa-phone mr-2 text-yellow-300"></i>Phone Number
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-white/50 text-lg">📱</span>
+                            </div>
+                            <input id="phone" name="phone" type="tel" 
+                                   class="w-full pl-12 pr-3 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                   placeholder="Enter your phone number (optional)">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label for="password" class="block text-sm font-semibold text-white mb-2">
+                            <i class="fas fa-lock mr-2 text-red-300"></i>Password
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-white/50 text-lg">🔒</span>
+                            </div>
+                            <input id="password" name="password" type="password" required 
+                                   class="w-full pl-12 pr-3 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                   placeholder="Create a strong password">
+                        </div>
+                        <div class="mt-2">
+                            <div class="flex justify-between text-xs text-white mb-1">
+                                <span>Password Strength:</span>
+                                <span id="strengthText">Weak</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-red-500 h-2 rounded-full transition-all duration-300" id="strengthBar" style="width: 0%"></div>
+                            </div>
+                            <p id="passwordStrength" class="mt-1 text-sm"></p>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-semibold text-white mb-2">
+                            <i class="fas fa-shield-alt mr-2 text-indigo-300"></i>Confirm Password
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-white/50 text-lg">🔐</span>
+                            </div>
+                            <input id="confirmPassword" name="confirmPassword" type="password" required 
+                                   class="w-full pl-12 pr-3 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                   placeholder="Confirm your password">
+                        </div>
+                        <p id="passwordMatch" class="mt-1 text-sm"></p>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input id="terms" name="terms" type="checkbox" required
+                                   class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-white/20 bg-white/10 rounded">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="terms" class="text-white">
+                                I agree to the 
+                                <a href="#" class="font-medium text-purple-300 hover:text-purple-200 transition-colors">
+                                    Terms of Service
+                                </a> 
+                                and 
+                                <a href="#" class="font-medium text-purple-300 hover:text-purple-200 transition-colors">
+                                    Privacy Policy
+                                </a>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div>
+                        <button type="submit" id="registerBtn" 
+                                class="btn-gradient group relative w-full flex justify-center py-4 px-4 border border-transparent text-lg font-semibold rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 hover:scale-105 transition-all duration-300">
+                            <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                                <span class="text-white text-lg">🚀</span>
+                            </span>
+                            Create Account
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sign In Link -->
+            <div class="text-center">
+                <p class="text-white/80">
+                    Already have an account? 
+                    <a href="login.html" class="font-semibold text-purple-300 hover:text-purple-200 transition-colors">
+                        Sign in here
+                    </a>
+                </p>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-effect rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🎫</span>
+                    </div>
+                    <h3 class="font-semibold text-white mb-2">Instant Booking</h3>
+                    <p class="text-sm text-white/70">Book tickets instantly with our streamlined process</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">💎</span>
+                    </div>
+                    <h3 class="font-semibold text-white mb-2">Premium Access</h3>
+                    <p class="text-sm text-white/70">Get early access to new shows and exclusive events</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🎁</span>
+                    </div>
+                    <h3 class="font-semibold text-white mb-2">Rewards Program</h3>
+                    <p class="text-sm text-white/70">Earn points and get discounts on future bookings</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Message Modal -->
+    <div id="messageModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-2xl p-8 max-w-md w-full mx-4 transform transition-all">
+            <div class="text-center">
+                <div id="messageIcon" class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">✅</span>
+                </div>
+                <h3 id="messageTitle" class="text-xl font-bold text-white mb-2">Success!</h3>
+                <p id="messageText" class="text-white/80 mb-6">Account created successfully!</p>
+                <button onclick="closeMessageModal()" class="btn-gradient text-white px-6 py-3 rounded-xl font-semibold hover:scale-105 transition-all duration-200">
+                    Continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+        const messageModal = document.getElementById('messageModal');
+        const messageIcon = document.getElementById('messageIcon');
+        const messageTitle = document.getElementById('messageTitle');
+        const messageText = document.getElementById('messageText');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        // Form fields
+        const usernameInput = document.getElementById('username');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const fullNameInput = document.getElementById('fullName');
+        const phoneInput = document.getElementById('phone');
+
+        // Status elements
+        const usernameStatus = document.getElementById('usernameStatus');
+        const emailStatus = document.getElementById('emailStatus');
+        const passwordStrength = document.getElementById('passwordStrength');
+        const passwordMatch = document.getElementById('passwordMatch');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+
+        // Real-time validation
+        usernameInput.addEventListener('input', checkUsername);
+        emailInput.addEventListener('input', checkEmail);
+        passwordInput.addEventListener('input', checkPasswordStrength);
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+        
+        // Update progress bar
+        [fullNameInput, usernameInput, emailInput, passwordInput, confirmPasswordInput].forEach(input => {
+            input.addEventListener('input', updateProgress);
+        });
+
+        function updateProgress() {
+            const fields = [fullNameInput, usernameInput, emailInput, passwordInput, confirmPasswordInput];
+            const filledFields = fields.filter(field => field.value.trim() !== '').length;
+            const progress = (filledFields / fields.length) * 100;
+            
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${Math.round(progress)}%`;
+        }
+
+        async function checkUsername() {
+            const username = usernameInput.value.trim();
+            
+            if (username.length < 3) {
+                showFieldStatus(usernameInput, usernameStatus, 'Username must be at least 3 characters long', 'error');
+                return;
+            }
+
+            if (username.length > 20) {
+                showFieldStatus(usernameInput, usernameStatus, 'Username must be less than 20 characters', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('api/checkUsername.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: username })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.available) {
+                    showFieldStatus(usernameInput, usernameStatus, 'Username is available!', 'success');
+                } else {
+                    showFieldStatus(usernameInput, usernameStatus, 'Username is already taken', 'error');
+                }
+            } catch (error) {
+                showFieldStatus(usernameInput, usernameStatus, 'Error checking username', 'error');
+            }
+        }
+
+        async function checkEmail() {
+            const email = emailInput.value.trim();
+            
+            if (!email) {
+                showFieldStatus(emailInput, emailStatus, '', '');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showFieldStatus(emailInput, emailStatus, 'Please enter a valid email address', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('api/checkEmail.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.available) {
+                    showFieldStatus(emailInput, emailStatus, 'Email is available!', 'success');
+                } else {
+                    showFieldStatus(emailInput, emailStatus, 'Email is already registered', 'error');
+                }
+            } catch (error) {
+                showFieldStatus(emailInput, emailStatus, 'Error checking email', 'error');
+            }
+        }
+
+        function checkPasswordStrength() {
+            const password = passwordInput.value;
+            let strength = 0;
+            let feedback = [];
+
+            if (password.length >= 8) strength += 25;
+            else feedback.push('At least 8 characters');
+
+            if (/[a-z]/.test(password)) strength += 25;
+            else feedback.push('Lowercase letter');
+
+            if (/[A-Z]/.test(password)) strength += 25;
+            else feedback.push('Uppercase letter');
+
+            if (/[0-9]/.test(password)) strength += 25;
+            else feedback.push('Number');
+
+            // Update strength bar
+            strengthBar.style.width = `${strength}%`;
+            strengthBar.className = `h-2 rounded-full transition-all duration-300 `;
+            
+            if (strength <= 25) {
+                strengthBar.classList.add('bg-red-500');
+                strengthText.textContent = 'Weak';
+                strengthText.className = 'text-red-400';
+            } else if (strength <= 75) {
+                strengthBar.classList.add('bg-yellow-500');
+                strengthText.textContent = 'Medium';
+                strengthText.className = 'text-yellow-400';
+            } else {
+                strengthBar.classList.add('bg-green-500');
+                strengthText.textContent = 'Strong';
+                strengthText.className = 'text-green-400';
+            }
+
+            if (feedback.length > 0) {
+                passwordStrength.textContent = `Add: ${feedback.join(', ')}`;
+                passwordStrength.className = 'mt-1 text-sm text-yellow-400';
+            } else {
+                passwordStrength.textContent = 'Password is strong!';
+                passwordStrength.className = 'mt-1 text-sm text-green-400';
+            }
+        }
+
+        function checkPasswordMatch() {
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            if (!confirmPassword) {
+                showFieldStatus(confirmPasswordInput, passwordMatch, '', '');
+                return;
+            }
+
+            if (password === confirmPassword) {
+                showFieldStatus(confirmPasswordInput, passwordMatch, 'Passwords match!', 'success');
+            } else {
+                showFieldStatus(confirmPasswordInput, passwordMatch, 'Passwords do not match', 'error');
+            }
+        }
+
+        function showFieldStatus(input, statusElement, message, type) {
+            input.className = 'w-full pl-12 pr-3 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none';
+            
+            if (type === 'success') {
+                input.classList.add('border-green-400');
+                statusElement.className = 'mt-1 text-sm text-green-400';
+            } else if (type === 'error') {
+                input.classList.add('border-red-400');
+                statusElement.className = 'mt-1 text-sm text-red-400';
+            } else {
+                statusElement.className = 'mt-1 text-sm';
+            }
+            
+            statusElement.textContent = message;
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const data = {
+                username: formData.get('username'),
+                email: formData.get('email'),
+                password: formData.get('password'),
+                fullName: formData.get('fullName'),
+                phone: formData.get('phone')
+            };
+
+            // Validate all fields
+            if (!data.username || !data.email || !data.password || !data.fullName) {
+                showMessage('error', 'Missing Information', 'Please fill in all required fields');
+                return;
+            }
+
+            // Disable button and show loading state
+            registerBtn.disabled = true;
+            registerBtn.innerHTML = `
+                <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                    <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                </span>
+                Creating Account...
+            `;
+
+            try {
+                const response = await fetch('api/register.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage('success', 'Account Created!', 'Welcome to Theater Pro! Redirecting to login...');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    showMessage('error', 'Registration Failed', result.message || 'Failed to create account');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showMessage('error', 'Connection Error', 'Unable to connect to the server. Please try again.');
+            } finally {
+                // Reset button state
+                registerBtn.disabled = false;
+                registerBtn.innerHTML = `
+                    <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                        <span class="text-white text-lg">🚀</span>
+                    </span>
+                    Create Account
+                `;
+            }
+        });
+
+        function showMessage(type, title, message) {
+            messageTitle.textContent = title;
+            messageText.textContent = message;
+            
+            if (type === 'success') {
+                messageIcon.innerHTML = '<span class="text-3xl">✅</span>';
+                messageIcon.className = 'w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4';
+            } else {
+                messageIcon.innerHTML = '<span class="text-3xl">❌</span>';
+                messageIcon.className = 'w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4';
+            }
+            
+            messageModal.classList.remove('hidden');
+        }
+
+        function closeMessageModal() {
+            messageModal.classList.add('hidden');
+        }
+
+        // Close modal when clicking outside
+        messageModal.addEventListener('click', function(e) {
+            if (e.target === messageModal) {
+                closeMessageModal();
+            }
+        });
+
+        // Add some interactive effects
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                if (!this.classList.contains('border-red-400') && !this.classList.contains('border-green-400')) {
+                    this.parentElement.classList.add('scale-105');
+                }
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('scale-105');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Show - Theater Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(147, 51, 234, 0.8); }
+        }
+        
+        @keyframes text-shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes slide-up {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .text-shimmer {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe, #667eea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: text-shimmer 3s linear infinite;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide-up {
+            animation: slide-up 0.6s ease-out;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, #764ba2, #f093fb, #f5576c);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(147, 51, 234, 0.4);
+        }
+        
+        .input-glow:focus {
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+            border-color: #9333ea;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Floating Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 text-white opacity-20 floating">
+            <i class="fas fa-theater-masks text-6xl"></i>
+        </div>
+        <div class="absolute top-20 right-20 text-white opacity-15 floating" style="animation-delay: 1s;">
+            <i class="fas fa-music text-4xl"></i>
+        </div>
+        <div class="absolute bottom-20 left-20 text-white opacity-20 floating" style="animation-delay: 2s;">
+            <i class="fas fa-star text-5xl"></i>
+        </div>
+        <div class="absolute bottom-10 right-10 text-white opacity-15 floating" style="animation-delay: 0.5s;">
+            <i class="fas fa-crown text-3xl"></i>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-effect shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 pulse-glow">
+                        <i class="fas fa-theater-masks text-xl text-purple-600"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">Edit Show</h1>
+                        <p class="text-white/70 text-sm">Update Theater Show Details</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-white/90"></span>
+                    <a href="dashboard.html" class="text-white/80 hover:text-white transition-colors">Dashboard</a>
+                    <a href="../index.html" class="text-white/80 hover:text-white transition-colors">Home</a>
+                    <button onclick="logout()" class="text-red-300 hover:text-red-200 transition-colors">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8 slide-up">
+            <h2 class="text-4xl font-bold text-shimmer mb-4">Edit Show</h2>
+            <p class="text-xl text-white/80">Update show details and information</p>
+        </div>
+
+        <!-- Loading Section -->
+        <div id="loadingSection" class="text-center py-12">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+            <p class="mt-4 text-white/80">Loading show details...</p>
+        </div>
+
+        <!-- Edit Show Form -->
+        <div id="editFormSection" class="hidden">
+            <div class="glass-effect rounded-2xl shadow-2xl slide-up">
+                <div class="px-6 py-4 border-b border-white/20">
+                    <h3 class="text-xl font-semibold text-white">Show Details</h3>
+                </div>
+                <div class="p-6">
+                    <form id="editShowForm" class="space-y-6">
+                        <input type="hidden" id="show_id" name="show_id">
+                        
+                        <!-- Basic Information -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="title" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-film mr-2 text-purple-300"></i>Show Title *
+                                </label>
+                                <input
+                                    type="text"
+                                    id="title"
+                                    name="title"
+                                    required
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                    placeholder="Enter show title"
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="genre" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-tags mr-2 text-blue-300"></i>Genre *
+                                </label>
+                                <select
+                                    id="genre"
+                                    name="genre"
+                                    required
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white input-glow transition-all duration-300 focus:outline-none"
+                                >
+                                    <option value="">Select Genre</option>
+                                    <option value="Drama">Drama</option>
+                                    <option value="Comedy">Comedy</option>
+                                    <option value="Musical">Musical</option>
+                                    <option value="Thriller">Thriller</option>
+                                    <option value="Romance">Romance</option>
+                                    <option value="Action">Action</option>
+                                    <option value="Horror">Horror</option>
+                                    <option value="Fantasy">Fantasy</option>
+                                    <option value="Historical">Historical</option>
+                                    <option value="Mystery">Mystery</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <label for="description" class="block text-white/90 font-medium mb-2">
+                                <i class="fas fa-align-left mr-2 text-green-300"></i>Description *
+                            </label>
+                            <textarea
+                                id="description"
+                                name="description"
+                                required
+                                rows="4"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none resize-none"
+                                placeholder="Enter show description..."
+                            ></textarea>
+                        </div>
+
+                        <!-- Date and Time -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label for="show_date" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-calendar mr-2 text-yellow-300"></i>Show Date *
+                                </label>
+                                <input
+                                    type="date"
+                                    id="show_date"
+                                    name="show_date"
+                                    required
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white input-glow transition-all duration-300 focus:outline-none"
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="show_time" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-clock mr-2 text-pink-300"></i>Show Time *
+                                </label>
+                                <input
+                                    type="time"
+                                    id="show_time"
+                                    name="show_time"
+                                    required
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white input-glow transition-all duration-300 focus:outline-none"
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="duration" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-hourglass-half mr-2 text-cyan-300"></i>Duration (minutes) *
+                                </label>
+                                <input
+                                    type="number"
+                                    id="duration"
+                                    name="duration"
+                                    required
+                                    min="30"
+                                    max="300"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                    placeholder="120"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Pricing and Seats -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label for="price" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-dollar-sign mr-2 text-green-300"></i>Ticket Price (৳) *
+                                </label>
+                                <input
+                                    type="number"
+                                    id="price"
+                                    name="price"
+                                    required
+                                    min="5"
+                                    max="500"
+                                    step="0.01"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                    placeholder="25.00"
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="total_seats" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-chair mr-2 text-purple-300"></i>Total Seats *
+                                </label>
+                                <input
+                                    type="number"
+                                    id="total_seats"
+                                    name="total_seats"
+                                    required
+                                    min="10"
+                                    max="1000"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                    placeholder="100"
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="available_seats" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-ticket-alt mr-2 text-blue-300"></i>Available Seats *
+                                </label>
+                                <input
+                                    type="number"
+                                    id="available_seats"
+                                    name="available_seats"
+                                    required
+                                    min="0"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                    placeholder="100"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="director" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-user-tie mr-2 text-orange-300"></i>Director
+                                </label>
+                                <input
+                                    type="text"
+                                    id="director"
+                                    name="director"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                    placeholder="Enter director name"
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="cast" class="block text-white/90 font-medium mb-2">
+                                    <i class="fas fa-users mr-2 text-pink-300"></i>Cast
+                                </label>
+                                <input
+                                    type="text"
+                                    id="cast"
+                                    name="cast"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 input-glow transition-all duration-300 focus:outline-none"
+                                    placeholder="Enter cast members"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Status -->
+                        <div>
+                            <label for="status" class="block text-white/90 font-medium mb-2">
+                                <i class="fas fa-toggle-on mr-2 text-green-300"></i>Status *
+                            </label>
+                            <select
+                                id="status"
+                                name="status"
+                                required
+                                class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white input-glow transition-all duration-300 focus:outline-none"
+                            >
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="sold_out">Sold Out</option>
+                            </select>
+                        </div>
+
+                        <!-- Show Image -->
+                        <div>
+                            <label for="show_image" class="block text-white/90 font-medium mb-2">
+                                <i class="fas fa-image mr-2 text-purple-300"></i>Show Image
+                            </label>
+                            <div class="space-y-4">
+                                <!-- Current Image Display -->
+                                <div id="currentImageSection" class="hidden">
+                                    <label class="block text-white/70 text-sm mb-2">Current Image:</label>
+                                    <div class="relative inline-block">
+                                        <img id="currentImage" src="" alt="Current show image" class="w-48 h-32 object-cover rounded-lg border border-white/20">
+                                        <button type="button" onclick="removeCurrentImage()" title="Remove current image" class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 transition-colors">
+                                            <i class="fas fa-times text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- New Image Upload -->
+                                <div>
+                                    <label class="block text-white/70 text-sm mb-2">Upload New Image:</label>
+                                    <div class="flex items-center justify-center w-full">
+                                        <label for="show_image" class="flex flex-col items-center justify-center w-full h-32 border-2 border-white/20 border-dashed rounded-lg cursor-pointer bg-white/5 hover:bg-white/10 transition-all duration-300">
+                                            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                                <i class="fas fa-cloud-upload-alt text-3xl text-white/60 mb-2"></i>
+                                                <p class="mb-2 text-sm text-white/70">
+                                                    <span class="font-semibold">Click to upload</span> or drag and drop
+                                                </p>
+                                                <p class="text-xs text-white/50">PNG, JPG, GIF, WebP up to 5MB</p>
+                                            </div>
+                                            <input id="show_image" name="show_image" type="file" class="hidden" accept="image/*" />
+                                        </label>
+                                    </div>
+                                    <div id="imagePreview" class="hidden mt-4">
+                                        <img id="previewImg" src="" alt="Preview" class="w-full h-48 object-cover rounded-lg border border-white/20">
+                                        <button type="button" onclick="removeNewImage()" class="mt-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors">
+                                            <i class="fas fa-trash mr-2"></i>Remove New Image
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="flex justify-end space-x-4 pt-6">
+                            <button
+                                type="button"
+                                onclick="window.location.href='dashboard.html'"
+                                class="px-6 py-3 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-all duration-200"
+                            >
+                                <i class="fas fa-times mr-2"></i>Cancel
+                            </button>
+                            <button
+                                type="submit"
+                                class="btn-gradient text-white px-8 py-3 rounded-lg hover:scale-105 transition-all duration-300 transform shadow-lg"
+                            >
+                                <i class="fas fa-save mr-2"></i>Update Show
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+            <div class="glass-effect rounded-2xl p-8 max-w-md mx-4 text-center">
+                <div class="text-6xl mb-4">🎭</div>
+                <h3 class="text-2xl font-bold text-white mb-4">Show Updated Successfully!</h3>
+                <p class="text-white/80 mb-6">The show has been updated and changes are now live.</p>
+                <div class="flex justify-center space-x-4">
+                    <button onclick="closeSuccessModal()" class="px-6 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-all duration-200">
+                        Edit Another
+                    </button>
+                    <button onclick="window.location.href='dashboard.html'" class="btn-gradient text-white px-6 py-2 rounded-lg hover:scale-105 transition-all duration-200">
+                        Go to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentShow = null;
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('../api/checkAuth.php');
+                const data = await response.json();
+                
+                if (data.success && (data.role === 'admin' || data.user.role === 'admin')) {
+                    currentUser = data.user;
+                    document.getElementById('userName').textContent = `Welcome, ${data.user.username}`;
+                    loadShowData();
+                } else {
+                    console.log('Auth failed:', data);
+                    window.location.href = '../login.html';
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                window.location.href = '../login.html';
+            }
+        }
+
+        async function loadShowData() {
+            try {
+                // Get show ID from URL parameter
+                const urlParams = new URLSearchParams(window.location.search);
+                const showId = urlParams.get('show_id');
+                
+                if (!showId) {
+                    showNotification('Show ID is required', 'error');
+                    setTimeout(() => window.location.href = 'dashboard.html', 2000);
+                    return;
+                }
+
+                const response = await fetch(`../api/getShowById.php?show_id=${showId}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    currentShow = data.show;
+                    populateForm(data.show);
+                    document.getElementById('loadingSection').classList.add('hidden');
+                    document.getElementById('editFormSection').classList.remove('hidden');
+                    setupFormValidation();
+                } else {
+                    showNotification(data.message || 'Failed to load show', 'error');
+                    setTimeout(() => window.location.href = 'dashboard.html', 2000);
+                }
+            } catch (error) {
+                console.error('Error loading show:', error);
+                showNotification('An error occurred while loading the show', 'error');
+                setTimeout(() => window.location.href = 'dashboard.html', 2000);
+            }
+        }
+
+        function populateForm(show) {
+            document.getElementById('show_id').value = show.id;
+            document.getElementById('title').value = show.title;
+            document.getElementById('genre').value = show.genre;
+            document.getElementById('description').value = show.description;
+            document.getElementById('show_date').value = show.show_date;
+            document.getElementById('show_time').value = show.show_time;
+            document.getElementById('duration').value = show.duration;
+            document.getElementById('price').value = show.price;
+            document.getElementById('total_seats').value = show.total_seats;
+            document.getElementById('available_seats').value = show.available_seats;
+            document.getElementById('director').value = show.director || '';
+            document.getElementById('cast').value = show.cast || '';
+            document.getElementById('status').value = show.status;
+
+            // Handle current image display
+            if (show.image_url) {
+                document.getElementById('currentImage').src = show.image_url;
+                document.getElementById('currentImageSection').classList.remove('hidden');
+            } else {
+                document.getElementById('currentImageSection').classList.add('hidden');
+            }
+        }
+
+        function setupFormValidation() {
+            const totalSeats = document.getElementById('total_seats');
+            const availableSeats = document.getElementById('available_seats');
+
+            // Validate available seats cannot exceed total seats
+            availableSeats.addEventListener('change', function() {
+                if (parseInt(this.value) > parseInt(totalSeats.value)) {
+                    this.value = totalSeats.value;
+                    showNotification('Available seats cannot exceed total seats', 'error');
+                }
+            });
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('show_date').min = today;
+
+            // Setup image upload handling
+            setupImageUpload();
+        }
+
+        function setupImageUpload() {
+            const imageInput = document.getElementById('show_image');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+
+            imageInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // Validate file type
+                    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                    if (!allowedTypes.includes(file.type)) {
+                        showNotification('Invalid file type. Only JPG, PNG, GIF, and WebP images are allowed.', 'error');
+                        this.value = '';
+                        return;
+                    }
+
+                    // Validate file size (5MB)
+                    const maxSize = 5 * 1024 * 1024;
+                    if (file.size > maxSize) {
+                        showNotification('File size too large. Maximum size is 5MB.', 'error');
+                        this.value = '';
+                        return;
+                    }
+
+                    // Show preview
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImg.src = e.target.result;
+                        imagePreview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function removeNewImage() {
+            document.getElementById('show_image').value = '';
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('previewImg').src = '';
+        }
+
+        function removeCurrentImage() {
+            // This will be handled in the form submission
+            document.getElementById('currentImageSection').classList.add('hidden');
+            // Add a hidden field to indicate image should be removed
+            let removeImageField = document.getElementById('remove_current_image');
+            if (!removeImageField) {
+                removeImageField = document.createElement('input');
+                removeImageField.type = 'hidden';
+                removeImageField.id = 'remove_current_image';
+                removeImageField.name = 'remove_current_image';
+                removeImageField.value = '1';
+                document.getElementById('editShowForm').appendChild(removeImageField);
+            }
+        }
+
+        document.getElementById('editShowForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const showData = Object.fromEntries(formData.entries());
+            
+            // Validate form data
+            if (!validateForm(showData)) {
+                return;
+            }
+
+            try {
+                // First, update the show data
+                const response = await fetch('../api/updateShow.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(showData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Handle image upload if there's a new image
+                    const imageFile = document.getElementById('show_image').files[0];
+                    if (imageFile) {
+                        await uploadShowImage(showData.show_id, imageFile);
+                    }
+                    
+                    showSuccessModal();
+                } else {
+                    showNotification(data.message || 'Failed to update show', 'error');
+                }
+            } catch (error) {
+                console.error('Error updating show:', error);
+                showNotification('An error occurred while updating the show', 'error');
+            }
+        });
+
+        async function uploadShowImage(showId, imageFile) {
+            try {
+                const formData = new FormData();
+                formData.append('image', imageFile);
+                formData.append('show_id', showId);
+
+                const response = await fetch('../api/uploadShowImage.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showNotification('Show image uploaded successfully!', 'success');
+                } else {
+                    showNotification('Show updated but image upload failed: ' + data.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error uploading image:', error);
+                showNotification('Show updated but image upload failed', 'error');
+            }
+        }
+
+        function validateForm(data) {
+            // Check required fields
+            const requiredFields = ['show_id', 'title', 'genre', 'description', 'show_date', 'show_time', 'duration', 'price', 'total_seats', 'available_seats', 'status'];
+            
+            for (let field of requiredFields) {
+                if (!data[field] || data[field].trim() === '') {
+                    showNotification(`${field.replace('_', ' ').toUpperCase()} is required`, 'error');
+                    return false;
+                }
+            }
+
+            // Validate date
+            const showDate = new Date(data.show_date);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (showDate < today) {
+                showNotification('Show date cannot be in the past', 'error');
+                return false;
+            }
+
+            // Validate numbers
+            if (parseFloat(data.price) <= 0) {
+                showNotification('Price must be greater than 0', 'error');
+                return false;
+            }
+
+            if (parseInt(data.duration) < 30 || parseInt(data.duration) > 300) {
+                showNotification('Duration must be between 30 and 300 minutes', 'error');
+                return false;
+            }
+
+            if (parseInt(data.total_seats) < 10 || parseInt(data.total_seats) > 1000) {
+                showNotification('Total seats must be between 10 and 1000', 'error');
+                return false;
+            }
+
+            if (parseInt(data.available_seats) > parseInt(data.total_seats)) {
+                showNotification('Available seats cannot exceed total seats', 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+        function showSuccessModal() {
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg text-white font-medium z-50 transform transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        function logout() {
+            fetch('../api/logout.php')
+                .then(() => {
+                    window.location.href = '../login.html';
+                })
+                .catch(error => {
+                    console.error('Logout error:', error);
+                    window.location.href = '../login.html';
+                });
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSuccessModal();
+            }
+        });
+    </script>
+</body>
+</html>

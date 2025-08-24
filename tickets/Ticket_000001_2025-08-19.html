@@ -1,0 +1,170 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Theater Ticket - The Phantom of the Opera</title>
+        <style>
+            @media print {
+                body { margin: 0; padding: 20px; }
+                .no-print { display: none; }
+            }
+            
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+            }
+            
+            .ticket-container {
+                max-width: 800px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                overflow: hidden;
+            }
+            
+            .ticket-header {
+                background: linear-gradient(45deg, #667eea, #764ba2);
+                color: white;
+                padding: 30px;
+                text-align: center;
+            }
+            
+            .ticket-title {
+                font-size: 28px;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+            
+            .ticket-subtitle {
+                font-size: 18px;
+                opacity: 0.9;
+            }
+            
+            .ticket-content {
+                padding: 30px;
+            }
+            
+            .ticket-section {
+                background: #f8f9fa;
+                padding: 20px;
+                margin: 15px 0;
+                border-radius: 10px;
+                border-left: 5px solid #667eea;
+            }
+            
+            .ticket-label {
+                font-weight: bold;
+                color: #333;
+                margin-bottom: 8px;
+                font-size: 16px;
+            }
+            
+            .ticket-value {
+                color: #666;
+                margin-bottom: 12px;
+                font-size: 14px;
+            }
+            
+            .seat-info {
+                background: #e3f2fd;
+                padding: 15px;
+                border-radius: 8px;
+                margin: 15px 0;
+                border-left: 5px solid #2196f3;
+            }
+            
+            .qr-placeholder {
+                background: #ddd;
+                width: 120px;
+                height: 120px;
+                display: inline-block;
+                text-align: center;
+                line-height: 120px;
+                border-radius: 8px;
+                color: #666;
+                font-size: 12px;
+                margin: 20px 0;
+            }
+            
+            .footer {
+                text-align: center;
+                margin-top: 30px;
+                padding: 25px;
+                background: #f5f5f5;
+                border-radius: 10px;
+                font-size: 13px;
+                color: #666;
+            }
+            
+            .print-button {
+                background: #667eea;
+                color: white;
+                border: none;
+                padding: 12px 24px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 16px;
+                margin: 20px 0;
+            }
+            
+            .print-button:hover {
+                background: #5a6fd8;
+            }
+            
+            .ticket-id {
+                background: #333;
+                color: white;
+                padding: 10px;
+                text-align: center;
+                font-family: monospace;
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="ticket-container">
+            <div class="ticket-header">
+                <div class="ticket-title">🎭 TheaterPro</div>
+                <div class="ticket-subtitle">Official Theater Ticket</div>
+            </div>
+            
+            <div class="ticket-content">
+                <div class="ticket-id">
+                    TICKET #000001
+                </div>
+                
+                <div class="ticket-section">
+                    <div class="ticket-label">Show Information</div>
+                    <div class="ticket-value"><strong>The Phantom of the Opera</strong></div>
+                    <div class="ticket-value">Genre: Musical</div>
+                    <div class="ticket-value">Duration: 150 minutes</div>
+                </div>
+                
+                <div class="ticket-section">
+                    <div class="ticket-label">Performance Details</div>
+                    <div class="ticket-value">Date: Sunday, August 17, 2025</div>
+                    <div class="ticket-value">Time: 7:00 PM</div>
+                    <div class="ticket-value">Price per ticket: $75.00</div>
+                </div>
+                
+                <div class="ticket-section">
+                    <div class="ticket-label">Customer Information</div>
+                    <div class="ticket-value">Name: John Doe</div>
+                    <div class="ticket-value">Email: john.doe@email.com</div>
+                </div>
+                
+                <div class="ticket-section">
+                    <div class="ticket-label">Booking Details</div>
+                    <div class="ticket-value">Booking ID: #000001</div>
+                    <div class="ticket-value">Number of Tickets: 4</div>
+                    <div class="ticket-value">Total Amount: $300.00</div>
+                    <div class="ticket-value">Booking Date: August 16, 2025 7:51 AM</div>
+                    <div class="ticket-value">Status: Confirmed</div>
+                </div>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment History - Theater Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(147, 51, 234, 0.8); }
+        }
+        
+        @keyframes text-shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes slide-up {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .text-shimmer {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe, #667eea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: text-shimmer 3s linear infinite;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide-up {
+            animation: slide-up 0.6s ease-out;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, #764ba2, #f093fb, #f5576c);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(147, 51, 234, 0.4);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Floating Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 text-white opacity-20 floating">
+            <i class="fas fa-credit-card text-6xl"></i>
+        </div>
+        <div class="absolute top-20 right-20 text-white opacity-15 floating" style="animation-delay: 1s;">
+            <i class="fas fa-receipt text-4xl"></i>
+        </div>
+        <div class="absolute bottom-20 left-20 text-white opacity-10 floating" style="animation-delay: 2s;">
+            <i class="fas fa-wallet text-5xl"></i>
+        </div>
+        <div class="absolute bottom-10 right-10 text-white opacity-15 floating" style="animation-delay: 3s;">
+            <i class="fas fa-money-bill-wave text-3xl"></i>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-effect border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <h1 class="text-2xl font-bold text-white">
+                        <i class="fas fa-credit-card mr-3"></i>
+                        Payment History
+                    </h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-white/80" id="userName">Welcome, User</span>
+                    <div class="flex space-x-2">
+                        <a href="dashboard.html" class="text-white/80 hover:text-white transition-colors duration-200">
+                            <i class="fas fa-home mr-1"></i>Dashboard
+                        </a>
+                        <a href="buy-tickets.html" class="text-white/80 hover:text-white transition-colors duration-200">
+                            <i class="fas fa-ticket-alt mr-1"></i>Buy Tickets
+                        </a>
+                        <a href="booking-history.html" class="text-white/80 hover:text-white transition-colors duration-200">
+                            <i class="fas fa-history mr-1"></i>Bookings
+                        </a>
+                        <button onclick="logout()" class="text-white/80 hover:text-white transition-colors duration-200">
+                            <i class="fas fa-sign-out-alt mr-1"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header Section -->
+        <div class="text-center mb-8 slide-up">
+            <h2 class="text-4xl font-bold text-white mb-4">
+                <span class="text-shimmer">Your Payment History</span>
+            </h2>
+            <p class="text-white/80 text-lg">Track all your theater ticket payments and transactions</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="glass-effect rounded-2xl p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-white/60 text-sm">Total Payments</p>
+                        <p class="text-3xl font-bold text-white" id="totalPayments">0</p>
+                    </div>
+                    <div class="text-4xl text-purple-300">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-effect rounded-2xl p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-white/60 text-sm">Total Spent</p>
+                        <p class="text-3xl font-bold text-white" id="totalSpent">৳0.00</p>
+                    </div>
+                    <div class="text-4xl text-green-300">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-effect rounded-2xl p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-white/60 text-sm">This Month</p>
+                        <p class="text-3xl font-bold text-white" id="monthlySpent">$0.00</p>
+                    </div>
+                    <div class="text-4xl text-blue-300">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Section -->
+        <div id="loadingSection" class="text-center py-12">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+            <p class="mt-4 text-white/80">Loading payment history...</p>
+        </div>
+
+        <!-- No Payments Message -->
+        <div id="noPaymentsMessage" class="hidden text-center py-12">
+            <div class="glass-effect rounded-2xl p-8 max-w-md mx-auto">
+                <div class="text-6xl mb-4">💳</div>
+                <h3 class="text-2xl font-bold text-white mb-4">No Payments Yet</h3>
+                <p class="text-white/80 mb-6">You haven't made any payments yet. Book some tickets to see your payment history here!</p>
+                <a href="buy-tickets.html" class="btn-gradient text-white px-6 py-3 rounded-lg hover:scale-105 transition-all duration-200 inline-block">
+                    <i class="fas fa-ticket-alt mr-2"></i>Buy Tickets
+                </a>
+            </div>
+        </div>
+
+        <!-- Payments List -->
+        <div id="paymentsContainer" class="hidden space-y-6">
+            <!-- Payment cards will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Payment Details Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="glass-effect rounded-2xl p-8 max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white">Payment Details</h3>
+                <button onclick="closePaymentModal()" class="text-white/60 hover:text-white text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="paymentDetails" class="space-y-4">
+                <!-- Payment details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentPayments = [];
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('../api/checkAuth.php');
+                const data = await response.json();
+                
+                if (data.success && (data.role === 'customer' || data.user.role === 'customer')) {
+                    currentUser = data.user;
+                    document.getElementById('userName').textContent = `Welcome, ${data.user.username}`;
+                    loadPayments();
+                } else {
+                    console.log('Auth failed:', data);
+                    window.location.href = '../login.html';
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                window.location.href = '../login.html';
+            }
+        }
+
+        async function loadPayments() {
+            try {
+                const response = await fetch('../api/getUserPayments.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    currentPayments = data.payments;
+                    displayPayments(data.payments);
+                    updateStats(data.payments);
+                } else {
+                    showNoPaymentsMessage();
+                }
+            } catch (error) {
+                console.error('Error loading payments:', error);
+                showNoPaymentsMessage();
+            }
+        }
+
+        function displayPayments(payments) {
+            const container = document.getElementById('paymentsContainer');
+            
+            if (payments.length === 0) {
+                showNoPaymentsMessage();
+                return;
+            }
+
+            container.innerHTML = payments.map(payment => `
+                <div class="glass-effect rounded-2xl p-6 card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-3xl text-purple-300">
+                                ${getPaymentMethodIcon(payment.payment_method)}
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-1">${payment.show_title}</h3>
+                                <p class="text-white/60 text-sm">${formatDate(payment.show_date)} at ${payment.show_time}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-white">$${parseFloat(payment.amount).toFixed(2)}</div>
+                            <div class="text-sm text-white/60">${payment.num_seats} ticket${payment.num_seats > 1 ? 's' : ''}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 text-sm">
+                        <div>
+                            <span class="text-white/60">Method:</span>
+                            <span class="text-white ml-2">${getPaymentMethodName(payment.payment_method)}</span>
+                        </div>
+                        <div>
+                            <span class="text-white/60">Status:</span>
+                            <span class="text-white ml-2 ${getStatusColor(payment.payment_status)}">${payment.payment_status}</span>
+                        </div>
+                        <div>
+                            <span class="text-white/60">Date:</span>
+                            <span class="text-white ml-2">${formatDate(payment.payment_date)}</span>
+                        </div>
+                        <div>
+                            <span class="text-white/60">Transaction:</span>
+                            <span class="text-white ml-2">${payment.transaction_id || 'N/A'}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button onclick="viewPaymentDetails(${payment.id})" 
+                                class="px-4 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-all duration-200">
+                            <i class="fas fa-eye mr-2"></i>View Details
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('loadingSection').classList.add('hidden');
+            container.classList.remove('hidden');
+        }
+
+        function updateStats(payments) {
+            const totalPayments = payments.length;
+            const totalSpent = payments.reduce((sum, payment) => sum + parseFloat(payment.amount), 0);
+            
+            // Calculate monthly spending
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            const monthlyPayments = payments.filter(payment => {
+                const paymentDate = new Date(payment.payment_date);
+                return paymentDate.getMonth() === currentMonth && paymentDate.getFullYear() === currentYear;
+            });
+            const monthlySpent = monthlyPayments.reduce((sum, payment) => sum + parseFloat(payment.amount), 0);
+
+            document.getElementById('totalPayments').textContent = totalPayments;
+            document.getElementById('totalSpent').textContent = `৳${totalSpent.toFixed(2)}`;
+            document.getElementById('monthlySpent').textContent = `৳${monthlySpent.toFixed(2)}`;
+        }
+
+        function getPaymentMethodIcon(method) {
+            const icons = {
+                'bkash': 'fas fa-mobile-alt',
+                'nagad': 'fas fa-wallet',
+                'bank': 'fas fa-university'
+            };
+            return `<i class="${icons[method] || 'fas fa-credit-card'}"></i>`;
+        }
+
+        function getPaymentMethodName(method) {
+            const names = {
+                'bkash': 'bKash',
+                'nagad': 'Nagad',
+                'bank': 'Bank Transfer'
+            };
+            return names[method] || method;
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'completed': 'text-green-400',
+                'pending': 'text-yellow-400',
+                'failed': 'text-red-400',
+                'refunded': 'text-blue-400'
+            };
+            return colors[status] || 'text-white';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function showNoPaymentsMessage() {
+            document.getElementById('loadingSection').classList.add('hidden');
+            document.getElementById('noPaymentsMessage').classList.remove('hidden');
+        }
+
+        async function viewPaymentDetails(paymentId) {
+            const payment = currentPayments.find(p => p.id == paymentId);
+            if (!payment) return;
+
+            const detailsHtml = `
+                <div class="space-y-4">
+                    <div class="bg-white/5 rounded-lg p-4">
+                        <h4 class="text-lg font-semibold text-white mb-3">Show Information</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div><span class="text-white/60">Title:</span> <span class="text-white">${payment.show_title}</span></div>
+                            <div><span class="text-white/60">Date:</span> <span class="text-white">${formatDate(payment.show_date)}</span></div>
+                            <div><span class="text-white/60">Time:</span> <span class="text-white">${payment.show_time}</span></div>
+                            <div><span class="text-white/60">Tickets:</span> <span class="text-white">${payment.num_seats}</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/5 rounded-lg p-4">
+                        <h4 class="text-lg font-semibold text-white mb-3">Payment Information</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div><span class="text-white/60">Amount:</span> <span class="text-white font-bold">$${parseFloat(payment.amount).toFixed(2)}</span></div>
+                            <div><span class="text-white/60">Method:</span> <span class="text-white">${getPaymentMethodName(payment.payment_method)}</span></div>
+                            <div><span class="text-white/60">Status:</span> <span class="text-white ${getStatusColor(payment.payment_status)}">${payment.payment_status}</span></div>
+                            <div><span class="text-white/60">Date:</span> <span class="text-white">${formatDate(payment.payment_date)}</span></div>
+                            <div><span class="text-white/60">Transaction ID:</span> <span class="text-white">${payment.transaction_id || 'N/A'}</span></div>
+                            <div><span class="text-white/60">Booking ID:</span> <span class="text-white">#${payment.booking_id}</span></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('paymentDetails').innerHTML = detailsHtml;
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('paymentModal').classList.remove('flex');
+        }
+
+        function logout() {
+            fetch('../api/logout.php')
+                .then(() => {
+                    window.location.href = '../login.html';
+                })
+                .catch(error => {
+                    console.error('Logout error:', error);
+                    window.location.href = '../login.html';
+                });
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('paymentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePaymentModal();
+            }
+        });
+    </script>
+</body>
+</html>
